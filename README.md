@@ -207,6 +207,35 @@ pipeline {
 
 ---
 
+## 🐳 Docker et Docker Compose
+
+Chaque application possède son `Dockerfile` (build multi-étapes) :
+- `backend/Dockerfile` : compilation Maven puis image `eclipse-temurin:17-jre` (port 8080)
+- `frontend/Dockerfile` : build Angular puis image `nginx` qui sert l'application (port 80)
+
+Lancer toute la stack (MySQL + backend + frontend) :
+
+```bash
+docker compose up --build
+```
+
+- Frontend : http://localhost:4200
+- Backend : http://localhost:8080
+
+---
+
+## 🔄 Pipeline Jenkins
+
+Le `Jenkinsfile` à la racine décrit le pipeline complet :
+
+```
+Checkout → Build Maven → Tests (MySQL) → SonarQube → Quality Gate → Build npm → Build & Push Docker (Docker Hub) → Archive
+```
+
+Prérequis côté Jenkins : identifiants Docker Hub (id `dockerhub-creds`) et serveur SonarQube nommé `SonarQube`, avec son webhook vers Jenkins.
+
+---
+
 ## 🛠️ Stack technique
 
 | Couche | Technologie |
@@ -220,7 +249,8 @@ pipeline {
 | Build backend | Apache Maven |
 | Build frontend | npm / Angular CLI |
 | CI/CD | Jenkins |
-| Conteneurisation | Docker *(à venir)* |
+| Conteneurisation | Docker, Docker Compose |
+| Qualité du code | SonarQube |
 
 ---
 
