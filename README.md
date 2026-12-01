@@ -229,10 +229,10 @@ docker compose up --build
 Le `Jenkinsfile` à la racine décrit le pipeline complet :
 
 ```
-Checkout → Build Maven → Tests (MySQL) → SonarQube → Quality Gate → Build npm → Build & Push Docker (Docker Hub) → Archive
+Checkout → Build (Maven) → Tests (MySQL) → Build Images → Push to Docker Hub → Deploy (Docker Compose)
 ```
 
-Prérequis côté Jenkins : identifiants Docker Hub (id `dockerhub-creds`) et serveur SonarQube nommé `SonarQube`, avec son webhook vers Jenkins.
+Prérequis côté Jenkins (port `9090`) : identifiants Docker Hub (type *Username with password*, ID `dockerhub-creds`).
 
 ---
 

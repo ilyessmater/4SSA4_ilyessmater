@@ -13,6 +13,7 @@ services:
       retries: 20
 
   backend:
+    image: ilyessmater/ilyessmater_4ssa4_gestionprojets-backend:latest
     build: ./backend
     depends_on:
       mysql:
@@ -26,6 +27,7 @@ services:
       - "8080:8080"
 
   frontend:
+    image: ilyessmater/ilyessmater_4ssa4_gestionprojets-frontend:latest
     build: ./frontend
     depends_on:
       - backend
